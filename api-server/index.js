@@ -1,12 +1,11 @@
-// EC2 실습용 최소 HTTP 서버 (세션 1)
-// 실행: node index.js → curl <public-ip>:3000
-const http = require("http");
+// 세션 1 실습용 최소 HTTP 서버 (강의 원본)
+// EC2에서: mkdir ~/app && 이 파일을 ~/app/index.js로 → node index.js
+// 로컬에서 전송: scp api-server/index.js tiger:~/app/index.js
+const http = require("node:http");
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
-  res.end("hello from tiger 🐯\n");
-});
-
-server.listen(3000, () => {
-  console.log("listening on :3000");
-});
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("Hello World\n");
+  })
+  .listen(3000, () => console.log("http://localhost:3000"));
